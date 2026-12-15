@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mashhura — Interactive Portfolio & Web App</title>
+  <title>Mashhura English — Interactive Learning Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,25 +13,23 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Background Effects -->
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-orb orb-1" aria-hidden="true"></div>
   <div class="bg-orb orb-2" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-  <!-- Navigation -->
+  <!-- Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#hero" class="logo">
+      <a href="#home" class="logo">
         <span class="logo-dot"></span>
-        <span>Mashhura<span class="accent-text">.dev</span></span>
+        <span>Mashhura<span class="accent-text">.eng</span></span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#about" data-i18n="nav.about">Men haqimda</a>
-        <a href="#projects" data-i18n="nav.projects">Loyihalar</a>
-        <a href="#pricing" data-i18n="nav.pricing">Narxlar</a>
-        <a href="#contact" data-i18n="nav.contact">Bog'lanish</a>
+        <a href="#home" data-i18n="nav.home">Bosh sahifa</a>
+        <a href="#level-test" data-i18n="nav.test">Daraja testi</a>
+        <a href="#courses" data-i18n="nav.courses">Kurslar</a>
+        <a href="#results" data-i18n="nav.results">Natijalarim</a>
       </nav>
 
       <div class="nav-actions">
@@ -55,454 +53,282 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section id="hero" class="hero section">
+    <!-- Hero / Home Section -->
+    <section id="home" class="hero section">
       <div class="container hero-grid">
-        <div class="hero-content reveal">
+        <div class="hero-content">
           <div class="status-pill">
             <span class="pulse-dot"></span>
-            <span data-i18n="hero.badge">Talaba • Dasturchi • Tilshunos</span>
+            <span data-i18n="hero.badge">100% Bepul • A1–B2 • O'zbek &amp; English</span>
           </div>
 
           <h1 class="hero-title">
-            <span data-i18n="hero.greeting">Salom, men</span>
-            <span class="gradient-text">Mashhura</span>
+            <span data-i18n="hero.title1">Ingliz tilini</span>
+            <span class="gradient-text" data-i18n="hero.title2">tizimli va bepul</span>
+            <span data-i18n="hero.title3">o'rganing</span>
           </h1>
 
-          <p class="hero-typing-line">
-            <span class="mono-prefix">&gt;_</span>
-            <span id="typingText" class="typing-text"></span>
-            <span class="typing-cursor">|</span>
-          </p>
-
           <p class="hero-desc" data-i18n="hero.desc">
-            Zamonaviy veb-ilovalar yaratish, xorijiy tillarni o'rganish va mukammal kod yozishga ishtiyoqmand talabaman. G'oyalaringizni interaktiv raqamli mahsulotga aylantiraman.
+            20 savollik daraja testi bilan bilimingizni aniqlang, A1 va A2 kurslarida qisqa darslar hamda testlar orqali mashq qiling va barcha natijalaringizni kuzatib boring.
           </p>
 
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              <span data-i18n="hero.ctaProjects">Loyihalarni ko'rish</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
+            <a href="#level-test" class="btn btn-primary" data-i18n="hero.ctaTest">
+              Daraja testini topshirish →
             </a>
-            <a href="#contact" class="btn btn-secondary" data-i18n="hero.ctaContact">
-              Bog'lanish
+            <a href="#courses" class="btn btn-secondary" data-i18n="hero.ctaCourses">
+              Kurslarga o'tish
             </a>
           </div>
-
-          <div class="hero-stats">
-            <div class="stat-item">
-              <span class="stat-value">12+</span>
-              <span class="stat-label" data-i18n="hero.statProjects">Mini Loyihalar</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-value">3+</span>
-              <span class="stat-label" data-i18n="hero.statLangs">Tillar (UZ / EN / RU)</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-value">100%</span>
-              <span class="stat-label" data-i18n="hero.statPassion">Ishtiyoq & Sifat</span>
-            </div>
-          </div>
         </div>
 
-        <!-- Interactive Terminal / Mini-App Card -->
-        <div class="hero-visual reveal">
-          <div class="terminal-card glow-card">
-            <div class="terminal-header">
-              <div class="window-dots">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-              </div>
-              <div class="terminal-tabs" role="tablist">
-                <button type="button" class="term-tab active" data-tab="profile">profile.js</button>
-                <button type="button" class="term-tab" data-tab="langs">languages.json</button>
-                <button type="button" class="term-tab" data-tab="promo">promoGen()</button>
-              </div>
+        <div class="glass-card hero-summary-card">
+          <span class="section-tag" data-i18n="hero.cardTag">SIZNING HOLATINGIZ</span>
+          <h2 id="heroLevelTitle" data-i18n="hero.noLevel">Daraja aniqlanmagan</h2>
+          <p id="heroLevelSub" class="hero-summary-sub" data-i18n="hero.noLevelSub">
+            Boshlash uchun 20 savollik daraja testini topshiring yoki A1 kursidan boshlang.
+          </p>
+          <div class="hero-real-stats">
+            <div class="real-stat-box">
+              <strong id="heroA1Stat">0 / 5</strong>
+              <span data-i18n="hero.a1Label">A1 darslar</span>
             </div>
-
-            <div class="terminal-body">
-              <div class="term-panel active" id="tab-profile">
-                <pre><code><span class="c-purple">const</span> <span class="c-blue">mashhura</span> = {
-  <span class="c-cyan">role</span>: <span class="c-green">"Student &amp; Pro Coder"</span>,
-  <span class="c-cyan">interests</span>: [<span class="c-green">"Web Apps"</span>, <span class="c-green">"Languages"</span>, <span class="c-green">"Clean Code"</span>],
-  <span class="c-cyan">theme</span>: <span class="c-green">"Dark Mode"</span>,
-  <span class="c-cyan">status</span>: <span class="c-green">"Ready to build 🚀"</span>
-};</code></pre>
-              </div>
-
-              <div class="term-panel" id="tab-langs">
-                <pre><code>{
-  <span class="c-cyan">"uzbek"</span>: <span class="c-green">"Native (Ona tili)"</span>,
-  <span class="c-cyan">"english"</span>: <span class="c-green">"Advanced Learning ✨"</span>,
-  <span class="c-cyan">"javascript"</span>: <span class="c-green">"Interactive Logic"</span>,
-  <span class="c-cyan">"html_css"</span>: <span class="c-green">"Modern UI / Animations"</span>
-}</code></pre>
-              </div>
-
-              <div class="term-panel" id="tab-promo">
-                <div class="promo-widget">
-                  <p class="promo-widget-title" data-i18n="hero.promoTitle">
-                    Interaktiv Promo-Kod Generator
-                  </p>
-                  <div class="promo-output-box">
-                    <span id="generatedPromo" class="promo-code-text">MASHHURA20</span>
-                    <button type="button" id="copyPromoBtn" class="icon-btn" title="Copy">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="promo-actions">
-                    <button type="button" id="generatePromoBtn" class="btn btn-sm btn-primary" data-i18n="hero.promoBtn">
-                      Yangi kod yaratish
-                    </button>
-                    <a href="#pricing" class="btn btn-sm btn-secondary" data-i18n="hero.promoUse">
-                      Narxlarda qo'llash
-                    </a>
-                  </div>
-                </div>
-              </div>
+            <div class="real-stat-box">
+              <strong id="heroA2Stat">0 / 5</strong>
+              <span data-i18n="hero.a2Label">A2 darslar</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section">
+    <!-- Level Test Section (20 Questions A1-B2) -->
+    <section id="level-test" class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag" data-i18n="about.tag">MEN HAQIMDA</span>
-          <h2 class="section-title" data-i18n="about.title">Talaba, Tilshunos va Bo'lajak Pro Dasturchi</h2>
-          <p class="section-subtitle" data-i18n="about.subtitle">
-            O'rganishdan to'xtamayman: har kuni yangi kod texnologiyalari va xorijiy tillarni o'zlashtirib, ularni real interaktiv loyihalarda birlashtiraman.
+        <div class="section-head">
+          <span class="section-tag" data-i18n="test.tag">DARAJA TESTI (A1–B2)</span>
+          <h2 class="section-title" data-i18n="test.title">20 Savollik Bilim Darajasi Testi</h2>
+          <p class="section-subtitle" data-i18n="test.subtitle">
+            Grammatika va lug'at bo'yicha 20 ta savolga javob bering. Oxirida CEFR darajangiz (A1–B2) va shaxsiy tavsiya beriladi.
           </p>
         </div>
 
-        <div class="about-grid">
-          <div class="about-cards">
-            <article class="glass-card glow-card reveal">
-              <div class="card-icon">🎓</div>
-              <h3 data-i18n="about.card1Title">Talabalik &amp; O'sish</h3>
-              <p data-i18n="about.card1Desc">
-                Hozirda talabaman va nazariy bilimlarni amaliy veb-loyihalar bilan mustahkamlab bormoqdaman.
-              </p>
-            </article>
-
-            <article class="glass-card glow-card reveal">
-              <div class="card-icon">🌍</div>
-              <h3 data-i18n="about.card2Title">Tillar Olami</h3>
-              <p data-i18n="about.card2Desc">
-                Xorijiy tillarni o'rganish menga global resurslardan foydalanish va ikki tilli ilovalar yaratish imkonini beradi.
-              </p>
-            </article>
-
-            <article class="glass-card glow-card reveal">
-              <div class="card-icon">⚡</div>
-              <h3 data-i18n="about.card3Title">Pro Kod &amp; Interaktivlik</h3>
-              <p data-i18n="about.card3Desc">
-                Toza arxitektura, zamonaviy dark-mode dizayn va foydalanuvchi bilan jonli muloqot qiladigan ilovalar yozaman.
-              </p>
-            </article>
-          </div>
-
-          <div class="skills-panel glass-card glow-card reveal">
-            <h3 class="skills-heading" data-i18n="about.skillsTitle">Ko'nikmalar va Yo'nalishlar</h3>
-            <div class="skill-list" id="skillList">
-              <div class="skill-item" data-percent="92">
-                <div class="skill-meta">
-                  <span>HTML5 / Modern CSS3 / Animations</span>
-                  <span class="skill-pct">92%</span>
-                </div>
-                <div class="skill-bar"><div class="skill-fill"></div></div>
-              </div>
-
-              <div class="skill-item" data-percent="85">
-                <div class="skill-meta">
-                  <span>JavaScript (ES6+) &amp; Interactive UI</span>
-                  <span class="skill-pct">85%</span>
-                </div>
-                <div class="skill-bar"><div class="skill-fill"></div></div>
-              </div>
-
-              <div class="skill-item" data-percent="88">
-                <div class="skill-meta">
-                  <span data-i18n="about.skillLang">Ingliz tili &amp; O'zbek tili (Bilingual)</span>
-                  <span class="skill-pct">88%</span>
-                </div>
-                <div class="skill-bar"><div class="skill-fill"></div></div>
-              </div>
-
-              <div class="skill-item" data-percent="80">
-                <div class="skill-meta">
-                  <span data-i18n="about.skillPromo">Logika, Promo-tizimlar &amp; Toza Kod</span>
-                  <span class="skill-pct">80%</span>
-                </div>
-                <div class="skill-bar"><div class="skill-fill"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects / Gallery Section -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag" data-i18n="projects.tag">LOYIHALAR &amp; GALEREYA</span>
-          <h2 class="section-title" data-i18n="projects.title">Interaktiv Ishlarim To'plami</h2>
-          <p class="section-subtitle" data-i18n="projects.subtitle">
-            Kategoriyalar bo'yicha saralang va istalgan loyihani bosib batafsil ma'lumotni ko'ring.
-          </p>
-        </div>
-
-        <div class="filter-bar reveal" role="group" aria-label="Project filters">
-          <button type="button" class="filter-btn active" data-filter="all" data-i18n="projects.filterAll">Hammasi</button>
-          <button type="button" class="filter-btn" data-filter="webapp" data-i18n="projects.filterWeb">Web Ilovalar</button>
-          <button type="button" class="filter-btn" data-filter="language" data-i18n="projects.filterLang">Tillar</button>
-          <button type="button" class="filter-btn" data-filter="ui" data-i18n="projects.filterUi">UI Dizayn</button>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid">
-          <!-- Cards populated / enhanced by JS or static with data attributes -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag" data-i18n="pricing.tag">NARXLAR &amp; XIZMATLAR</span>
-          <h2 class="section-title" data-i18n="pricing.title">Shaffof Tariflar va Promo-Kod</h2>
-          <p class="section-subtitle" data-i18n="pricing.subtitle">
-            O'zingizga mos tarifni tanlang. Chegirma olish uchun promo-koddan foydalanishingiz mumkin!
-          </p>
-        </div>
-
-        <div class="pricing-controls reveal">
-          <div class="currency-toggle" role="group" aria-label="Currency toggle">
-            <button type="button" class="curr-btn active" data-currency="USD">USD ($)</button>
-            <button type="button" class="curr-btn" data-currency="UZS">UZS (so'm)</button>
-          </div>
-
-          <div class="promo-apply-box">
-            <input
-              type="text"
-              id="promoInput"
-              placeholder="Promo-kod (masalan: MASHHURA20)"
-              data-i18n-placeholder="pricing.promoPlaceholder"
-            />
-            <button type="button" id="applyPromoBtn" class="btn btn-sm btn-primary" data-i18n="pricing.applyBtn">
-              Qo'llash
-            </button>
-          </div>
-        </div>
-        <p id="promoFeedback" class="promo-feedback" aria-live="polite"></p>
-
-        <div class="pricing-grid" id="pricingGrid">
-          <!-- Pricing Cards -->
-          <article class="pricing-card glass-card glow-card reveal" data-plan="Starter" data-usd="90" data-uzs="1150000">
-            <div class="plan-header">
-              <h3 data-i18n="pricing.p1Name">Starter</h3>
-              <p class="plan-desc" data-i18n="pricing.p1Desc">Shaxsiy tashrif qog'ozi yoki tezkor landing sahifa.</p>
-            </div>
-            <div class="plan-price">
-              <span class="price-old"></span>
-              <span class="price-current">$90</span>
-            </div>
-            <ul class="plan-features">
-              <li data-i18n="pricing.p1f1">Zamonaviy Dark / Light dizayn</li>
-              <li data-i18n="pricing.p1f2">100% Mobil moslashuvchan</li>
-              <li data-i18n="pricing.p1f3">Asosiy animatsiyalar</li>
-              <li data-i18n="pricing.p1f4">Bog'lanish formasi</li>
-            </ul>
-            <button type="button" class="btn btn-secondary select-plan-btn" data-plan-key="Starter" data-i18n="pricing.selectBtn">
-              Tarifni tanlash
-            </button>
-          </article>
-
-          <article class="pricing-card popular glass-card glow-card reveal" data-plan="Pro Interactive" data-usd="180" data-uzs="2300000">
-            <div class="popular-badge" data-i18n="pricing.popular">Eng Mashhur</div>
-            <div class="plan-header">
-              <h3 data-i18n="pricing.p2Name">Pro Interaktiv</h3>
-              <p class="plan-desc" data-i18n="pricing.p2Desc">Ikki tilli interaktiv veb-ilova va boy animatsiyalar.</p>
-            </div>
-            <div class="plan-price">
-              <span class="price-old"></span>
-              <span class="price-current">$180</span>
-            </div>
-            <ul class="plan-features">
-              <li data-i18n="pricing.p2f1">UZ / EN ikki tilli tizim</li>
-              <li data-i18n="pricing.p2f2">Interaktiv galereya va modallar</li>
-              <li data-i18n="pricing.p2f3">Promo-kod va dinamik hisoblagich</li>
-              <li data-i18n="pricing.p2f4">Yuqori tezlik va toza kod</li>
-            </ul>
-            <button type="button" class="btn btn-primary select-plan-btn" data-plan-key="Pro Interactive" data-i18n="pricing.selectBtn">
-              Tarifni tanlash
-            </button>
-          </article>
-
-          <article class="pricing-card glass-card glow-card reveal" data-plan="VIP Custom" data-usd="320" data-uzs="4100000">
-            <div class="plan-header">
-              <h3 data-i18n="pricing.p3Name">VIP Custom</h3>
-              <p class="plan-desc" data-i18n="pricing.p3Desc">Noldan maxsus arxitektura va to'liq qo'llab-quvvatlash.</p>
-            </div>
-            <div class="plan-price">
-              <span class="price-old"></span>
-              <span class="price-current">$320</span>
-            </div>
-            <ul class="plan-features">
-              <li data-i18n="pricing.p3f1">Individual UI/UX prototip</li>
-              <li data-i18n="pricing.p3f2">Ko'p tilli platforma</li>
-              <li data-i18n="pricing.p3f3">Maxsus interaktiv vidjetlar</li>
-              <li data-i18n="pricing.p3f4">1 oylik bepul texnik yordam</li>
-            </ul>
-            <button type="button" class="btn btn-secondary select-plan-btn" data-plan-key="VIP Custom" data-i18n="pricing.selectBtn">
-              Tarifni tanlash
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="contact-wrapper glass-card glow-card reveal">
-          <div class="contact-info">
-            <span class="section-tag" data-i18n="contact.tag">BOG'LANISH</span>
-            <h2 class="section-title" data-i18n="contact.title">Loyihani Birga Boshlaymizmi?</h2>
-            <p class="contact-desc" data-i18n="contact.desc">
-              Savollaringiz bormi yoki hamkorlik qilmoqchimisiz? Formani to'ldiring — tez orada javob beraman!
+        <div class="glass-card test-container" id="testContainer">
+          <!-- Intro -->
+          <div id="testIntro" class="test-intro">
+            <p data-i18n="test.introDesc">
+              Test 20 ta savoldan iborat (A1 dan B2 gacha). Vaqt cheklanmagan. Tayyor bo'lsangiz boshlang!
             </p>
-
-            <div class="contact-details">
-              <div class="contact-item">
-                <span class="c-icon">📍</span>
-                <div>
-                  <strong data-i18n="contact.locLabel">Manzil</strong>
-                  <span data-i18n="contact.locVal">O'zbekiston (Masofaviy / Remote)</span>
-                </div>
-              </div>
-              <div class="contact-item">
-                <span class="c-icon">💬</span>
-                <div>
-                  <strong data-i18n="contact.langLabel">Muloqot tillari</strong>
-                  <span>O'zbekcha • English</span>
-                </div>
-              </div>
-              <div class="contact-item">
-                <span class="c-icon">✉️</span>
-                <div>
-                  <strong>Email</strong>
-                  <span>hello@mashhura.dev</span>
-                </div>
-              </div>
-            </div>
+            <button type="button" class="btn btn-primary" id="startTestBtn" data-i18n="test.startBtn">
+              Testni boshlash
+            </button>
           </div>
 
-          <form id="contactForm" class="contact-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="nameInput" data-i18n="contact.nameLabel">Ismingiz</label>
-                <input
-                  type="text"
-                  id="nameInput"
-                  required
-                  placeholder="Masalan: Azizbek"
-                  data-i18n-placeholder="contact.namePlaceholder"
-                />
-              </div>
-              <div class="form-group">
-                <label for="emailInput" data-i18n="contact.emailLabel">Email manzilingiz</label>
-                <input
-                  type="email"
-                  id="emailInput"
-                  required
-                  placeholder="example@mail.com"
-                />
-              </div>
+          <!-- Active Question -->
+          <div id="testActive" style="display: none;">
+            <div class="test-top-bar">
+              <span class="section-tag" id="testProgressLabel" style="margin-bottom: 0;">1 / 20</span>
+              <span class="tag-chip" id="testLevelBadge">A1</span>
             </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="planSelect" data-i18n="contact.planLabel">Tanlangan tarif</label>
-                <select id="planSelect">
-                  <option value="Starter">Starter</option>
-                  <option value="Pro Interactive" selected>Pro Interaktiv</option>
-                  <option value="VIP Custom">VIP Custom</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="contactPromo" data-i18n="contact.promoLabel">Promo-kod (ixtiyoriy)</label>
-                <input
-                  type="text"
-                  id="contactPromo"
-                  placeholder="MASHHURA20"
-                />
-              </div>
+            <div class="progress-track" style="margin: 12px 0 22px;">
+              <div class="progress-fill" id="testProgressFill" style="width: 5%;"></div>
             </div>
+            <h3 class="test-question" id="testQuestionText"></h3>
+            <div class="quiz-options" id="testOptions"></div>
+          </div>
 
-            <div class="form-group">
-              <label for="messageInput" data-i18n="contact.msgLabel">Xabaringiz</label>
-              <textarea
-                id="messageInput"
-                rows="4"
-                required
-                placeholder="Loyihangiz haqida qisqacha yozing..."
-                data-i18n-placeholder="contact.msgPlaceholder"
-              ></textarea>
+          <!-- Result -->
+          <div id="testResult" style="display: none; text-align: center;">
+            <span class="section-tag" data-i18n="test.resultTag">TEST NATIJASI</span>
+            <div class="result-level-badge" id="resultLevelBadge">A1</div>
+            <h3 id="resultScoreLine" style="margin-bottom: 10px;"></h3>
+            <p id="resultAdvice" class="section-subtitle" style="margin-bottom: 22px;"></p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <a href="#courses" class="btn btn-primary" id="goRecommendedBtn" data-i18n="test.goCourseBtn">
+                Kursni boshlash →
+              </a>
+              <button type="button" class="btn btn-secondary" id="retakeTestBtn" data-i18n="test.retakeBtn">
+                Qayta topshirish
+              </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <button type="submit" class="btn btn-primary btn-full">
-              <span data-i18n="contact.submitBtn">Xabar yuborish</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-              </svg>
+    <!-- Courses Section (A1 & A2, 5 lessons each) -->
+    <section id="courses" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="courses.tag">KURSLAR</span>
+          <h2 class="section-title" data-i18n="courses.title">A1 va A2 Ingliz Tili Kurslari</h2>
+          <p class="section-subtitle" data-i18n="courses.subtitle">
+            Har bir kursda 5 tadan qisqa dars, misollar (talaffuzi bilan) va kichik test mavjud. Hammasi bepul!
+          </p>
+        </div>
+
+        <div class="course-tabs" role="tablist">
+          <button type="button" class="filter-btn active" data-course="A1" id="tabA1Btn">
+            A1 — Boshlang'ich (5 dars)
+          </button>
+          <button type="button" class="filter-btn" data-course="A2" id="tabA2Btn">
+            A2 — Asosiy (5 dars)
+          </button>
+        </div>
+
+        <div class="lessons-grid" id="courseLessonsGrid"></div>
+      </div>
+    </section>
+
+    <!-- My Results Section -->
+    <section id="results" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="results.tag">NATIJALARIM</span>
+          <h2 class="section-title" data-i18n="results.title">Sizning O'quv Natijalaringiz</h2>
+          <p class="section-subtitle" data-i18n="results.subtitle">
+            Barcha natijalar brauzeringiz xotirasida saqlanadi.
+          </p>
+        </div>
+
+        <div class="results-grid">
+          <div class="glass-card result-summary-card">
+            <span class="section-tag" data-i18n="results.testCardTag">DARAJA TESTI</span>
+            <div class="result-big-val" id="resTestLevel">—</div>
+            <p id="resTestScore" class="result-sub"></p>
+          </div>
+          <div class="glass-card result-summary-card">
+            <span class="section-tag">A1 KURS</span>
+            <div class="result-big-val" id="resA1Progress">0 / 5</div>
+            <p class="result-sub" data-i18n="results.completedLabel">Tugallangan darslar</p>
+          </div>
+          <div class="glass-card result-summary-card">
+            <span class="section-tag">A2 KURS</span>
+            <div class="result-big-val" id="resA2Progress">0 / 5</div>
+            <p class="result-sub" data-i18n="results.completedLabel">Tugallangan darslar</p>
+          </div>
+        </div>
+
+        <div class="glass-card results-history-card">
+          <div class="results-history-head">
+            <h3 data-i18n="results.historyTitle">Tugallangan darslar ro'yxati</h3>
+            <button type="button" class="btn btn-sm btn-secondary" id="resetProgressBtn" data-i18n="results.resetBtn">
+              Natijalarni tozalash
             </button>
-          </form>
+          </div>
+          <div id="resultsHistoryList" class="results-history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Existing Apps / Tools Section (Preserved!) -->
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="tools.tag">QO'SHIMCHA ILOVALAR</span>
+          <h2 class="section-title" data-i18n="tools.title">Foydali O'quv va Dasturlash Ilovalari</h2>
+          <p class="section-subtitle" data-i18n="tools.subtitle">
+            Barcha mavjud ilovalaringizdan istalgancha bepul foydalanishingiz mumkin.
+          </p>
+        </div>
+
+        <div class="projects-grid" id="toolsGrid"></div>
+      </div>
+    </section>
+
+    <!-- New Subjects: Coding & Math -->
+    <section id="subjects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="subjects.tag">YANGI BO'LIMLAR</span>
+          <h2 class="section-title" data-i18n="subjects.title">Dasturlash va Matematika</h2>
+          <p class="section-subtitle" data-i18n="subjects.subtitle">
+            Ingliz tilidan tashqari amaliy kodlash mashqlari va 11-sinf / SAT matematika masalalari.
+          </p>
+        </div>
+
+        <div class="lessons-grid">
+          <article class="project-card glass-card glow-card">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #0f172a, #0284c7);">
+              <span class="project-thumb-emoji">💻</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat" data-i18n="subjects.codeCat">Dasturlash • 6 mashq</span>
+              <h3 data-i18n="subjects.codeTitle">HTML, CSS &amp; JavaScript Amaliyoti</h3>
+              <p data-i18n="subjects.codeDesc">
+                Kod yozing, natijani jonli ko'ring, maslahat oling va javobingizni tekshiring. 1–3-mashqlar bepul!
+              </p>
+              <a href="coding.html" class="btn btn-sm btn-primary project-open-btn" data-i18n="subjects.openBtn">Ochish →</a>
+            </div>
+          </article>
+
+          <article class="project-card glass-card glow-card">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #312e81, #7c3aed);">
+              <span class="project-thumb-emoji">📐</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat" data-i18n="subjects.mathCat">Matematika • 11-sinf &amp; SAT</span>
+              <h3 data-i18n="subjects.mathTitle">Algebra, Funksiyalar &amp; Geometriya</h3>
+              <p data-i18n="subjects.mathDesc">
+                6 ta amaliy masala, javobni tekshirish va bosqichma-bosqich tushuntirilgan yechimlar. 1–3-masalalar bepul!
+              </p>
+              <a href="math.html" class="btn btn-sm btn-primary project-open-btn" data-i18n="subjects.openBtn">Ochish →</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <p>
-        © 2026 <strong>Mashhura.dev</strong> —
-        <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span>
+        © 2026 <strong>Mashhura.eng</strong> —
+        <span data-i18n="footer.rights">Bepul ingliz tili o'rganish platformasi.</span>
       </p>
-      <a href="#hero" class="back-to-top" data-i18n="footer.top">Yuqoriga ↑</a>
+      <a href="#home" class="back-to-top" data-i18n="footer.top">Yuqoriga ↑</a>
     </div>
   </footer>
 
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal-content glass-card">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
-      <div class="modal-visual" id="modalVisual"></div>
+  <!-- Course Lesson & Mini-Quiz Modal -->
+  <div class="modal-backdrop" id="lessonModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content glass-card lesson-modal-box">
+      <button type="button" class="modal-close" id="lessonModalClose" aria-label="Close">✕</button>
       <div class="modal-body">
-        <span class="modal-category" id="modalCategory"></span>
-        <h3 id="modalTitle"></h3>
-        <p id="modalDesc"></p>
-        <div class="modal-tags" id="modalTags"></div>
-        <a href="#" id="modalOpenBtn" class="btn btn-sm btn-primary" style="display: none; margin-top: 18px;">Ochish →</a>
+        <span class="modal-category" id="lmLevelTag">A1</span>
+        <h3 id="lmTitle" style="margin-bottom: 10px;"></h3>
+
+        <!-- Lesson Content -->
+        <div id="lmContentView">
+          <p id="lmExplanation" style="color: var(--text-secondary); margin-bottom: 16px;"></p>
+          <div id="lmExamples" class="lm-examples"></div>
+          <button type="button" class="btn btn-primary btn-full" id="lmStartQuizBtn" data-i18n="lesson.startQuiz">
+            Kichik testni boshlash (4 savol) →
+          </button>
+        </div>
+
+        <!-- Lesson Mini-Quiz -->
+        <div id="lmQuizView" style="display: none;">
+          <span class="section-tag" id="lmQuizProgress">1 / 4</span>
+          <h4 id="lmQuizQuestion" style="font-size: 1.15rem; margin: 8px 0 16px;"></h4>
+          <div id="lmQuizOptions" class="quiz-options"></div>
+        </div>
+
+        <!-- Lesson Quiz Result -->
+        <div id="lmResultView" style="display: none; text-align: center;">
+          <div class="result-level-badge" id="lmScoreBadge">4 / 4</div>
+          <p id="lmResultMsg" style="color: var(--text-secondary); margin-bottom: 18px;"></p>
+          <button type="button" class="btn btn-primary" id="lmDoneBtn" data-i18n="lesson.doneBtn">
+            Yopish va saqlash
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="speech.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
