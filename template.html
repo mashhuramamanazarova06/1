@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion Portfolio Template — Mashhura.dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tpl-main { padding: 40px 0 80px; }
+    .tpl-wrap { max-width: 920px; margin: 0 auto; }
+    .guide-box { padding: 18px 20px; margin-bottom: 24px; border-color: rgba(34, 211, 238, 0.3); }
+    .guide-box h2 { font-size: 1rem; margin-bottom: 6px; color: var(--accent-cyan); }
+    .guide-box p { font-size: 0.9rem; color: var(--text-secondary); }
+    .controls-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 26px; }
+    .demo-stage { padding: 36px 26px; text-align: center; overflow: hidden; }
+    .demo-avatar {
+      width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 16px;
+      display: grid; place-items: center; font-size: 2.2rem;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.45);
+    }
+    .demo-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+    .demo-card { padding: 20px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); }
+    .demo-card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .demo-card p { font-size: 0.85rem; color: var(--text-secondary); }
+
+    /* Motion Animations */
+    .anim-float .demo-avatar, .anim-float .demo-card { animation: demoFloat 3.2s ease-in-out infinite alternate; }
+    .anim-pulse .demo-avatar, .anim-pulse .demo-card { animation: demoPulse 2s ease-in-out infinite; }
+    .anim-slide .demo-card { animation: demoSlide 0.7s ease both; }
+
+    @keyframes demoFloat { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+    @keyframes demoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    @keyframes demoSlide { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+
+    @media (max-width: 680px) { .demo-cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-dot"></span>
+        <span>Mashhura<span class="accent-text">.dev</span></span>
+      </a>
+      <a href="index.html#projects" class="btn btn-sm btn-secondary">← Bosh sahifaga qaytish</a>
+    </div>
+  </header>
+
+  <main class="tpl-main">
+    <div class="container tpl-wrap">
+      <div class="section-head" style="margin-bottom: 24px;">
+        <span class="section-tag">MOTION PORTFOLIO TEMPLATE</span>
+        <h1 class="section-title">Animatsiyali Portfolio Shablon</h1>
+      </div>
+
+      <section class="glass-card guide-box">
+        <h2>Qisqa yo'riqnoma</h2>
+        <p>
+          Quyidagi tugmalar yordamida animatsiya turini almashtiring va portfolio namunasida jonli harakatlarni sinab ko'ring.
+        </p>
+      </section>
+
+      <div class="controls-bar">
+        <button type="button" class="btn btn-sm btn-primary anim-btn" data-anim="anim-float">Suzib yurish (Float)</button>
+        <button type="button" class="btn btn-sm btn-secondary anim-btn" data-anim="anim-pulse">Yurak urishi (Pulse)</button>
+        <button type="button" class="btn btn-sm btn-secondary anim-btn" data-anim="anim-slide">Siljish (Slide)</button>
+      </div>
+
+      <section class="glass-card demo-stage anim-float" id="demoStage">
+        <div class="demo-avatar">👩‍💻</div>
+        <h2 style="font-size: 1.7rem; margin-bottom: 8px;">Salom! Men — Kreativ Dasturchiman</h2>
+        <p style="color: var(--text-secondary); max-width: 520px; margin: 0 auto;">
+          Bu zamonaviy dark-mode portfolio shablonining jonli namunasidir.
+        </p>
+
+        <div class="demo-cards">
+          <div class="demo-card">
+            <h3>⚡ Tezkor UI</h3>
+            <p>Silliq o'tishlar va yengil animatsiyalar.</p>
+          </div>
+          <div class="demo-card">
+            <h3>📱 Mobil Mos</h3>
+            <p>Telefon va planshetlarda qulay ko'rinish.</p>
+          </div>
+          <div class="demo-card">
+            <h3>🎨 Dark Mode</h3>
+            <p>Ko'zga yoqimli to'q ranglar uyg'unligi.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const demoStage = document.getElementById("demoStage");
+      const btns = document.querySelectorAll(".anim-btn");
+
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btns.forEach((b) => {
+            b.classList.remove("btn-primary");
+            b.classList.add("btn-secondary");
+          });
+          btn.classList.remove("btn-secondary");
+          btn.classList.add("btn-primary");
+
+          demoStage.classList.remove("anim-float", "anim-pulse", "anim-slide");
+          void demoStage.offsetWidth; // Reflow to restart slide animation
+          demoStage.classList.add(btn.dataset.anim);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
